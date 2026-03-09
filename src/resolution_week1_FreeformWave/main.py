@@ -35,7 +35,8 @@ def main():
     parser.add_argument("-ic", "--incomplete", type=int, help="Make a task (by ID) as no-longer completed.")
     parser.add_argument("-d", "--delete", type=int, help="Task ID to remove...")
     args = parser.parse_args()
-
+    completed = load_completed()
+    todo = load_tasks()
 
     if len(sys.argv) == 1:
         parser.print_help(sys.stderr)
